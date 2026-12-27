@@ -1,0 +1,760 @@
+{
+  "inputs": {
+    "detections_sha256": "3448f3e56ead6b711821b1fba049d2c47eabe9ef505bd1f2fa82d9e11766826b",
+    "gt_sha256": "618a8808b9520506adf660f7714707eec16df4ee35129043217f792e4c3d0599"
+  },
+  "fps": 10.0,
+  "evaluation_iou": 0.5,
+  "recovery_window": 20,
+  "case_selection": "ascending GT ID, first eligible window for each ID",
+  "gt_box_count": 3312,
+  "baseline": {
+    "high_only": {
+      "matched_gt_boxes": 2805,
+      "id_changes": 17,
+      "reconnections": 79
+    },
+    "two_stage": {
+      "matched_gt_boxes": 2963,
+      "id_changes": 11,
+      "reconnections": 17
+    }
+  },
+  "comparisons": [
+    {
+      "gt_id": 26,
+      "start_frame": 625,
+      "gap_frames": 3,
+      "first_restored_detection_frame": 628,
+      "removed_detections": 3,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 77,
+            "post_gap_id": 77,
+            "recovery_frame": 632,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": true,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": 77,
+            "post_gap_id": 77,
+            "recovery_frame": 632,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 72,
+            "post_gap_id": 72,
+            "recovery_frame": 632,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": true,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": 72,
+            "post_gap_id": 72,
+            "recovery_frame": 632,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 26,
+      "start_frame": 625,
+      "gap_frames": 5,
+      "first_restored_detection_frame": 630,
+      "removed_detections": 5,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 77,
+            "post_gap_id": 77,
+            "recovery_frame": 632,
+            "delay_frames": 2,
+            "delay_seconds": 0.2,
+            "same_id": true,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": 77,
+            "post_gap_id": 78,
+            "recovery_frame": 630,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": false,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 72,
+            "post_gap_id": 72,
+            "recovery_frame": 632,
+            "delay_frames": 2,
+            "delay_seconds": 0.2,
+            "same_id": true,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": 72,
+            "post_gap_id": 73,
+            "recovery_frame": 630,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": false,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 26,
+      "start_frame": 625,
+      "gap_frames": 10,
+      "first_restored_detection_frame": 635,
+      "removed_detections": 10,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 77,
+            "post_gap_id": 77,
+            "recovery_frame": 635,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 77,
+            "post_gap_id": 78,
+            "recovery_frame": 635,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": false,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 72,
+            "post_gap_id": 72,
+            "recovery_frame": 635,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 72,
+            "post_gap_id": 73,
+            "recovery_frame": 635,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": false,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 27,
+      "start_frame": 452,
+      "gap_frames": 3,
+      "first_restored_detection_frame": 455,
+      "removed_detections": 3,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 10,
+            "delay_seconds": 1.0,
+            "same_id": null,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 10,
+            "delay_seconds": 1.0,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 38,
+            "recovery_frame": 455,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 49,
+            "recovery_frame": 464,
+            "delay_frames": 9,
+            "delay_seconds": 0.9,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 27,
+      "start_frame": 452,
+      "gap_frames": 5,
+      "first_restored_detection_frame": 457,
+      "removed_detections": 5,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 8,
+            "delay_seconds": 0.8,
+            "same_id": null,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 8,
+            "delay_seconds": 0.8,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 38,
+            "recovery_frame": 457,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 5
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 49,
+            "recovery_frame": 464,
+            "delay_frames": 7,
+            "delay_seconds": 0.7,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 27,
+      "start_frame": 452,
+      "gap_frames": 10,
+      "first_restored_detection_frame": 462,
+      "removed_detections": 12,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 3,
+            "delay_seconds": 0.3,
+            "same_id": null,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 52,
+            "recovery_frame": 465,
+            "delay_frames": 3,
+            "delay_seconds": 0.3,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 38,
+            "recovery_frame": 462,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 10
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 49,
+            "recovery_frame": 464,
+            "delay_frames": 2,
+            "delay_seconds": 0.2,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 28,
+      "start_frame": 767,
+      "gap_frames": 3,
+      "first_restored_detection_frame": 770,
+      "removed_detections": 4,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 87,
+            "recovery_frame": 776,
+            "delay_frames": 6,
+            "delay_seconds": 0.6,
+            "same_id": null,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 87,
+            "recovery_frame": 776,
+            "delay_frames": 6,
+            "delay_seconds": 0.6,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 78,
+            "recovery_frame": 776,
+            "delay_frames": 6,
+            "delay_seconds": 0.6,
+            "same_id": null,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 78,
+            "recovery_frame": 776,
+            "delay_frames": 6,
+            "delay_seconds": 0.6,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 28,
+      "start_frame": 767,
+      "gap_frames": 5,
+      "first_restored_detection_frame": 772,
+      "removed_detections": 6,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 87,
+            "recovery_frame": 776,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": null,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 87,
+            "recovery_frame": 777,
+            "delay_frames": 5,
+            "delay_seconds": 0.5,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 78,
+            "recovery_frame": 776,
+            "delay_frames": 4,
+            "delay_seconds": 0.4,
+            "same_id": null,
+            "matched_during_gap": 0
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 78,
+            "recovery_frame": 777,
+            "delay_frames": 5,
+            "delay_seconds": 0.5,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 28,
+      "start_frame": 767,
+      "gap_frames": 10,
+      "first_restored_detection_frame": 777,
+      "removed_detections": 12,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 87,
+            "recovery_frame": 777,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 1
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 89,
+            "recovery_frame": 777,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": null,
+            "post_gap_id": 78,
+            "recovery_frame": 777,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 1
+          },
+          "dropout": {
+            "pre_gap_id": null,
+            "post_gap_id": 80,
+            "recovery_frame": 777,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": null,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 29,
+      "start_frame": 662,
+      "gap_frames": 3,
+      "first_restored_detection_frame": 665,
+      "removed_detections": 3,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 665,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 665,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 665,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 665,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 29,
+      "start_frame": 662,
+      "gap_frames": 5,
+      "first_restored_detection_frame": 667,
+      "removed_detections": 5,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 667,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 5
+          },
+          "dropout": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 667,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 667,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 5
+          },
+          "dropout": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 667,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 29,
+      "start_frame": 662,
+      "gap_frames": 10,
+      "first_restored_detection_frame": 672,
+      "removed_detections": 10,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 672,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 10
+          },
+          "dropout": {
+            "pre_gap_id": 58,
+            "post_gap_id": 58,
+            "recovery_frame": 672,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 672,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 10
+          },
+          "dropout": {
+            "pre_gap_id": 54,
+            "post_gap_id": 54,
+            "recovery_frame": 672,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 31,
+      "start_frame": 679,
+      "gap_frames": 3,
+      "first_restored_detection_frame": 682,
+      "removed_detections": 3,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 682,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 682,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 682,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 3
+          },
+          "dropout": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 682,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 31,
+      "start_frame": 679,
+      "gap_frames": 5,
+      "first_restored_detection_frame": 684,
+      "removed_detections": 5,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 684,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 5
+          },
+          "dropout": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 684,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 684,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 5
+          },
+          "dropout": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 684,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "gt_id": 31,
+      "start_frame": 679,
+      "gap_frames": 10,
+      "first_restored_detection_frame": 689,
+      "removed_detections": 10,
+      "methods": {
+        "high_only": {
+          "baseline": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 689,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 10
+          },
+          "dropout": {
+            "pre_gap_id": 82,
+            "post_gap_id": 82,
+            "recovery_frame": 689,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        },
+        "two_stage": {
+          "baseline": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 689,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 10
+          },
+          "dropout": {
+            "pre_gap_id": 69,
+            "post_gap_id": 69,
+            "recovery_frame": 689,
+            "delay_frames": 0,
+            "delay_seconds": 0.0,
+            "same_id": true,
+            "matched_during_gap": 0
+          }
+        }
+      }
+    }
+  ]
+}
