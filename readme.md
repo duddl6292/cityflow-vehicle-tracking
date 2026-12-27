@@ -4,7 +4,7 @@
 
 CityFlowV2 CCTV 영상에서 차량을 추적하고, 다른 카메라의 동일 차량을 검색하는 프로젝트입니다. 현재는 YOLO11s의 고정된 검출 결과를 입력으로 ByteTrack의 2단계 매칭 핵심을 구현하고, 단일 카메라에서 비교 실험과 실패 분석을 진행했습니다.
 
-> 업데이트: 2026-11-05 · 현재 검증 범위: `train/S01/c001`, 1,955프레임 · GT 기반 정량 평가 진행 예정
+> 업데이트 2026-12-28 · 검증 범위 `train/S01/c001` 1,955프레임 · GT 매칭 평가와 관측 누락 실험
 
 ## Problem & Goal
 
@@ -17,7 +17,7 @@ CityFlowV2 CCTV 영상에서 차량을 추적하고, 다른 카메라의 동일 
 | 단계 | 구성 | 직접 구현·실험할 부분 | 상태 |
 | --- | --- | --- | --- |
 | 준비 | YOLO11s | 영상·GT 처리, 박스·신뢰도 저장 | 단일 카메라 실행 확인 |
-| 1. Tracking | YOLO11s + ByteTrack 핵심 | Kalman Filter, 2단계 매칭, ID·트랙 관리 | 구현·첫 비교 완료, 정량 평가 예정 |
+| 1. Tracking | YOLO11s + ByteTrack 핵심 | Kalman Filter, 2단계 매칭, ID·트랙 관리 | 단일 카메라 GT 평가와 관측 누락 실험 완료 |
 | 2. Retrieval | 위 구성 + TransReID | 차량 이미지 수집, 특징 결합, 카메라 간 검색 | 예정 |
 | 3. Detection Block | YOLO-MS | MS-Block 부분 구현, 공식 구현과 구조·출력 비교 | 예정 |
 
@@ -49,7 +49,26 @@ CityFlowV2 CCTV 영상에서 차량을 추적하고, 다른 카메라의 동일 
 | --- | ---: | ---: |
 | 누적 발급 추적 ID | 184 | 158 |
 
-**누적 발급 ID는 실제 차량 수나 정확도 지표가 아닙니다.** ID 감소만으로 성능 개선을 확정하지 않으며, IDF1·GT 기준 ID 변경·궤적 단절 평가는 아직 수행하지 않았습니다.
+누적 발급 ID와 함께 정답 박스 매칭률, 동일 GT 차량의 추적 ID 변경, 연속 주석 구간의 미연결 후 재연결을 비교했습니다.
+
+### GT 평가와 관측 누락 실험
+
+같은 `S01/c001` 검출 23,099개를 사용했습니다. GT 매칭은 IoU 0.50 이상의 프레임별 일대일 대응으로 계산했고, 추적기 설정은 위 표와 같습니다.
+
+| GT 3,312개 박스 기준 | 1차 매칭만 | 2차 매칭 추가 |
+| --- | ---: | ---: |
+| 매칭된 GT 박스 | 2,805 (84.69%) | 2,963 (89.46%) |
+| ID 변경 | 17 | 11 |
+| 미연결 후 재연결 구간 | 79 | 17 |
+
+관측 누락 실험에서는 GT로 식별한 차량 5대에 각각 3·5·10프레임(10 FPS에서 0.3·0.5·1.0초) 동안 검출 누락을 가했습니다. 각 차량에서 GT ID 순으로 첫 적합 구간을 고르고, 해당 차량과 IoU가 가장 높은 탐지 중 IoU 0.50 이상인 행을 제거했습니다. 원래 검출 파일을 기준으로 두 방식을 재실행하고 누락 해제 뒤 20프레임 동안 처음 GT와 연결된 시점과 ID를 비교했습니다.
+
+| 관측 누락 비교 | 1차 매칭만 | 2차 매칭 추가 |
+| --- | ---: | ---: |
+| 누락 직전·해제 후 ID를 모두 비교할 수 있는 조건 | 9 | 9 |
+| 기존 ID 유지 | 7 / 9 | 7 / 9 |
+
+차량 26번은 두 방식에서 3프레임 누락 뒤 ID를 유지했고, 같은 시작 프레임에서 5·10프레임을 제거하자 두 방식 모두 새 ID를 발급했습니다. 차량 29번과 31번은 세 조건 모두 ID를 유지했습니다. 누락 직전 매칭이 없었던 차량 27·28의 조건 6개는 ID 유지율에서 제외하고, 해제 뒤 첫 매칭 시점은 결과 파일에 남겼습니다.
 
 ### 실패 사례: 70~150번 프레임의 대형 트럭
 
@@ -64,7 +83,7 @@ GT는 카메라 두 대 이상을 통과한 차량만 포함합니다. 따라서
 
 | 대상 | 예정된 검증 |
 | --- | --- |
-| 추적 | 같은 검출 입력에서 2차 매칭 유무 비교: IDF1, ID 변경, 궤적 단절 |
+| 추적 | 추가 검증 카메라 선정과 공식 평가 규칙에 따른 IDF1 비교 |
 | 검색 | 고정된 query/gallery에서 단일·여러 프레임 특징 비교: Rank-1, 검색 mAP |
 | MS-Block | 같은 구조·가중치·입력·평가 모드에서 출력 형태와 수치 오차 비교 |
 
@@ -101,17 +120,18 @@ $runDir = ".\outputs\detections\S01_c001_20261104_210010_620005"
 
 ### 두 추적 방식 선택
 
-현재는 `inspect_detections.py`의 `main()`에서 추적기와 출력 파일명을 바꿔 각각 실행합니다. 추적기 선택 CLI는 아직 분리하지 않았습니다.
-
-```python
-# 높은 신뢰도 탐지만 사용
-tracker = HighConfidenceTracker(high_threshold=0.6, min_iou=0.3, max_missed=20)
-output_path = args.detections_csv.parent / "tracks_high_only.csv"
-
-# 2차 매칭 추가: 위 두 줄 대신 사용
-tracker = TwoStageTracker(high_threshold=0.6, min_iou=0.3, max_missed=20)
-output_path = args.detections_csv.parent / "tracks_two_stage.csv"
+```powershell
+.\.venv\Scripts\python.exe .\scripts\inspect_detections.py --detections-csv "$runDir\detections.csv" --tracker high-only
+.\.venv\Scripts\python.exe .\scripts\inspect_detections.py --detections-csv "$runDir\detections.csv" --tracker two-stage
 ```
+
+### 관측 누락 재현
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\evaluate_dropout.py --detections-csv "$runDir\detections.csv" --gt .\dataset\AICity22_Track1_MTMC_Tracking\train\S01\c001\gt\gt.txt --fps 10 --output .\outputs\evaluation\dropout_s01_c001.json
+```
+
+[재현 결과 JSON](reports/dropout_s01_c001.json)에는 입력 파일 해시, 원본 GT 평가, 각 차량과 누락 길이별 ID 및 복구 프레임이 기록됩니다. `--gt-id`와 `--start-frame`을 함께 지정하면 같은 조건의 단일 차량을 재현할 수 있습니다. `delay_frames`는 검출을 복원한 첫 프레임과 첫 GT 매칭 프레임의 차이입니다. 단일 카메라 원본 검출에 인위적 누락을 적용한 실험 범위입니다.
 
 추적 CSV는 `frame_id,track_id,x1,y1,x2,y2` 형식입니다. 현재 관측된 트랙만 행으로 저장하며, 출력 행이 없는 프레임도 내부 추적 처리에는 포함됩니다.
 
@@ -130,7 +150,8 @@ output_path = args.detections_csv.parent / "tracks_two_stage.csv"
 - [x] 높은 신뢰도만 사용하는 기준 추적기와 2차 매칭 버전 비교
 - [x] 추적 영상 확인, 대형 트럭·가림 구간의 첫 실패 분석
 - [ ] 공식 ByteTrack과 구현 차이 정리, 재사용 코드·실행 스크립트 분리
-- [ ] GT 평가 대상·제외 규칙 확정, 정량 비교와 검증 카메라 확장
+- [x] 단일 카메라 GT 매칭·ID 변경·재연결 집계, 관측 누락과 복구 비교
+- [ ] 공식 지표 평가와 검증 카메라 확장
 - [ ] TransReID 기반 차량 검색·특징 결합 실험
 - [ ] YOLO-MS MS-Block 구현·검증
 
